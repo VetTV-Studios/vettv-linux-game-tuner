@@ -42,6 +42,9 @@ linux-game-tuner --config-root /tmp/vettv-linux-game-tuner-demo \
     preview "Cyberpunk 2077" --gamemode --mangohud compact-broadcast --scx scx_bpfland --tweak nvapi
 ```
 
+## Download
+Grab the AppImage, a standalone tarball, or the Python wheel from the [v0.1.0 release](https://github.com/VetTV-Studios/vettv-linux-game-tuner/releases/tag/v0.1.0). The [release workflow](.github/workflows/release.yml) builds and publishes them on every `v*` tag.
+
 ## Packaging
 Sketches under [`packaging/`](packaging/): an Arch [`PKGBUILD`](packaging/PKGBUILD), a Flatpak manifest, and a `.desktop` entry.
 

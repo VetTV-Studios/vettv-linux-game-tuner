@@ -1,0 +1,103 @@
+name: release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfuse2 file
+          python -m pip install --upgrade pip
+          pip install build pyinstaller "PySide6-Essentials>=6.8,<6.9"
+          pip install -e .
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Build wheel + sdist
+        run: python -m build --outdir pkg
+      - name: PyInstaller binary
+        run: |
+          pyinstaller --noconfirm --onefile --name linux-game-tuner \
+            --paths . \
+            --hidden-import PySide6.QtCore --hidden-import PySide6.QtGui --hidden-import PySide6.QtWidgets \
+            --exclude-module tkinter \
+            packaging/pyinstaller_entry.py
+      - name: Wrap AppImage + tarball
+        env:
+          ARCH: x86_64
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -e
+          mkdir -p AppDir/usr/bin AppDir/usr/share/applications AppDir/usr/share/icons/hicolor/256x256/apps
+          cp dist/linux-game-tuner AppDir/usr/bin/linux-game-tuner
+          cp packaging/vettv-linux-game-tuner.desktop AppDir/
+          cp packaging/vettv-linux-game-tuner.desktop AppDir/usr/share/applications/
+          cp packaging/vettv-linux-game-tuner.png AppDir/
+          cp packaging/vettv-linux-game-tuner.png AppDir/usr/share/icons/hicolor/256x256/apps/
+          printf '#!/bin/sh\nHERE="$(dirname "$(readlink -f "$0")")"\nexec "$HERE/usr/bin/linux-game-tuner" "$@"\n' > AppDir/AppRun
+          chmod +x AppDir/AppRun
+          curl -sSL https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage -o appimagetool
+          chmod +x appimagetool
+          ./appimagetool AppDir LinuxGameTuner-x86_64.AppImage
+          NAME="vettv-linux-game-tuner-${TAG#v}-linux-x86_64"
+          mkdir -p "$NAME"
+          cp dist/linux-game-tuner README.md LICENSE "$NAME/"
+          cp packaging/vettv-linux-game-tuner.desktop packaging/vettv-linux-game-tuner.png "$NAME/"
+          tar -czf "$NAME.tar.gz" "$NAME"
+          mkdir -p out
+          mv LinuxGameTuner-x86_64.AppImage "$NAME.tar.gz" out/
+          cp pkg/* out/
+          (cd out && sha256sum * > SHA256SUMS.txt)
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-game-tuner
+          path: out/*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-linux
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-game-tuner
+          path: out
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -e
+          cat > notes.md << EOF2
+          **VetTV Linux Game Tuner ${TAG}**: a CachyOS / SteamOS companion for Steam and Heroic: ProtonDB tiers, launch options, MangoHud presets and sched-ext picks, with verified backups and one-click revert.
+
+          - **AppImage:** download \`LinuxGameTuner-x86_64.AppImage\`, \`chmod +x\` it, and run it (opens the GUI on your real Steam/Heroic library; quit Steam before applying changes).
+          - **Tarball:** standalone \`linux-game-tuner\` binary plus a \`.desktop\` file and icon.
+          - **Python:** \`pip install\` the wheel (needs Python 3.11+ and PySide6).
+          - Checksums are in \`SHA256SUMS.txt\`.
+
+          Website: https://vettv-linux-game-tuner.vercel.app
+          EOF2
+          sed -i 's/^ *//' notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber
+          else
+            gh release create "$TAG" --title "Linux Game Tuner $TAG" --notes-file notes.md out/*
+          fi

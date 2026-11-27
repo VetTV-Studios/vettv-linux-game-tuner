@@ -1,10 +1,10 @@
-# Maintainer sketch only — do not publish to the AUR until Vet says yes.
+# Maintainer sketch (not yet on the AUR).
 pkgname=vettv-linux-game-tuner
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="VetTV Desktop companion for Steam/Heroic launch options, ProtonDB, MangoHud, and sched-ext"
 arch=('any')
-url="https://github.com/VetTV-Studios/vettv-desktop"
+url="https://github.com/VetTV-Studios/vettv-linux-game-tuner"
 license=('GPL-2.0-or-later')
 depends=('python' 'pyside6-essentials' 'python-pyside6')
 optdepends=(
