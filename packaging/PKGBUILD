@@ -1,6 +1,6 @@
 # Maintainer sketch (not yet on the AUR).
 pkgname=vettv-linux-game-tuner
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="VetTV Desktop companion for Steam/Heroic launch options, ProtonDB, MangoHud, and sched-ext"
 arch=('any')

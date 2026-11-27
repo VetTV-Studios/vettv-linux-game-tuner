@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vettv-linux-game-tuner"
-version = "0.1.0"
+version = "0.1.1"
 description = "VetTV Linux Game Tuner — CachyOS / SteamOS / VetTV Desktop companion"
 readme = "README.md"
 requires-python = ">=3.11"
