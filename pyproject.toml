@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vettv-linux-game-tuner"
+version = "0.1.0"
+description = "VetTV Linux Game Tuner — CachyOS / SteamOS / VetTV Desktop companion"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-2.0-or-later" }
+authors = [{ name = "VetTV Studios" }]
+dependencies = ["PySide6-Essentials>=6.8"]
+
+[project.scripts]
+linux-game-tuner = "linux_game_tuner.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["linux_game_tuner*"]

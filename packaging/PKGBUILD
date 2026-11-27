@@ -1,0 +1,22 @@
+# Maintainer sketch only — do not publish to the AUR until Vet says yes.
+pkgname=vettv-linux-game-tuner
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="VetTV Desktop companion for Steam/Heroic launch options, ProtonDB, MangoHud, and sched-ext"
+arch=('any')
+url="https://github.com/VetTV-Studios/vettv-desktop"
+license=('GPL-2.0-or-later')
+depends=('python' 'pyside6-essentials' 'python-pyside6')
+optdepends=(
+  'gamemode: gamemoderun wrapper'
+  'mangohud: overlay presets'
+  'scx-scheds: scx_lavd, scx_bpfland, scx_rusty'
+  'steam: library discovery'
+  'heroic-games-launcher: Epic/GOG/Amazon library discovery'
+)
+# source=()  # filled when a repo exists
+package() {
+  # Placeholder: python -m installer --destdir "$pkgdir" dist/*.whl
+  install -Dm644 "${startdir}/vettv-linux-game-tuner.desktop" \
+    "${pkgdir}/usr/share/applications/vettv-linux-game-tuner.desktop"
+}

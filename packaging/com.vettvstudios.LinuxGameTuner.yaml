@@ -1,0 +1,26 @@
+# Flatpak manifest sketch only — not a store submission.
+app-id: com.vettvstudios.LinuxGameTuner
+runtime: org.kde.Platform
+runtime-version: "6.8"
+sdk: org.kde.Sdk
+command: linux-game-tuner
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --share=network
+  - --filesystem=xdg-data/Steam:rw
+  - --filesystem=~/.steam:rw
+  - --filesystem=~/.local/share/Steam:rw
+  - --filesystem=~/.config/heroic:rw
+  - --filesystem=~/.config/MangoHud:rw
+  - --filesystem=~/.var/app/com.valvesoftware.Steam:rw
+  - --filesystem=~/.var/app/com.heroicgameslauncher.hgl:rw
+modules:
+  - name: linux-game-tuner
+    buildsystem: simple
+    build-commands:
+      - pip3 install --prefix=/app .
+    sources:
+      - type: dir
+        path: ..

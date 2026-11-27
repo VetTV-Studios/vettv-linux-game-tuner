@@ -1,0 +1,2 @@
+# GUI only. The core library and tests use the Python 3.11+ standard library.
+PySide6-Essentials>=6.8

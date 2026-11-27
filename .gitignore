@@ -1,0 +1,27 @@
+venv/
+__pycache__/
+*.pyc
+dist/
+build/
+*.egg-info/
+.demo-root/
+
+# Common (added for public repo)
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+node_modules/
+.next/
+.vercel/
+dist/
+build/
+*.log
+*.tmp
+.DS_Store

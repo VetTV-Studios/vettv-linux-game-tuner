@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=VetTV Linux Game Tuner
+Comment=Tune Steam and Heroic launch options, MangoHud, and sched-ext on VetTV Desktop
+Exec=linux-game-tuner --allow-real-home gui
+Icon=vettv-linux-game-tuner
+Terminal=false
+Categories=Game;Utility;Qt;
+StartupWMClass=linux-game-tuner
